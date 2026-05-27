@@ -1,0 +1,17 @@
+{
+  "name": "ms-oauth-fastify-basic-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/jwt": "^10.0.0",
+    "@ms-oauth/plugin": "file:../..",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.8.5"
+  }
+}

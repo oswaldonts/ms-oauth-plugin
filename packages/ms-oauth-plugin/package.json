@@ -1,0 +1,60 @@
+{
+  "name": "@ms-oauth/plugin",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Fastify plugin for Microsoft OAuth — drop-in login with JWT",
+  "main": "src/index.js",
+  "license": "MIT",
+  "author": "Oswaldo",
+  "keywords": [
+    "fastify",
+    "microsoft",
+    "oauth",
+    "oidc",
+    "entra",
+    "azure",
+    "jwt",
+    "authentication"
+  ],
+  "homepage": "https://github.com/oswaldo/ms-oauth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oswaldo/ms-oauth.git",
+    "directory": "packages/ms-oauth-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/oswaldo/ms-oauth/issues"
+  },
+  "files": [
+    ".env.example",
+    "README.md",
+    "LICENSE",
+    "examples",
+    "src"
+  ],
+  "scripts": {
+    "prepack": "npm test",
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "fastify": ">=4.0.0"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^5.2.2",
+    "fastify-plugin": "5.0.1",
+    "jsonwebtoken": "9.0.2",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "fastify": "^5.8.5"
+  }
+}

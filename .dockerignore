@@ -1,0 +1,26 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies — reinstalled inside the image
+node_modules
+**/node_modules
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Docker artifacts
+Dockerfile*
+compose*.yml
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,15 @@
+FROM node:20.19-alpine3.21
+WORKDIR /app
+
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+# Install dependencies before the volume mount so node_modules stays in the image layer
+COPY package.json package-lock.json* ./
+COPY packages/ms-oauth-plugin/package.json ./packages/ms-oauth-plugin/
+COPY apps/demo/package.json ./apps/demo/
+RUN npm install
+
+USER appuser
+
+EXPOSE 3000
+CMD ["node", "--watch", "apps/demo/src/index.js"]

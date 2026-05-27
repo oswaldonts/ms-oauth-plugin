@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app                          # hot reload: mount whole monorepo
+      - node_modules:/app/node_modules  # named volume — Docker initializes from image on first create
+    env_file: apps/demo/.env
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  node_modules:
